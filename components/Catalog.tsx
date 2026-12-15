@@ -110,12 +110,13 @@ export function Catalog({ products, onAddToCart }: Props) {
 
       <ProductGrid products={filtered} onView={setModalProduct} />
 
-      <ProductModal
-        product={modalProduct}
-        isOpen={!!modalProduct}
-        onClose={() => setModalProduct(null)}
-        onAddToCart={onAddToCart}
-      />
+      {modalProduct && (
+        <ProductModal
+          product={modalProduct}
+          onClose={() => setModalProduct(null)}
+          onAddToCart={onAddToCart}
+        />
+      )}
     </div>
   )
 }

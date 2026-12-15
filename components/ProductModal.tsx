@@ -13,6 +13,7 @@ interface ProductModalProps {
     variantId: string
     productName: string
     variantName: string
+    productType: string
     price: number
   }) => void
 }
@@ -33,9 +34,10 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
       variantId: selectedVariant.id,
       productName: product.name,
       variantName: selectedVariant.name,
+      productType: product.type,
       price: selectedVariant.price,
     })
-    toast.success("Добавлено в корзину")  // ← toast (переменная), не useToast (функция)
+    toast.success("Добавлено в корзину")
   }
 
   return (
